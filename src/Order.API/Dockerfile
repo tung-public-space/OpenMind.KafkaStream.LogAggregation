@@ -1,0 +1,27 @@
+# Build stage
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+
+# Copy solution and project files
+COPY ["KafkaStreamsMicroservices.sln", "."]
+COPY ["src/Shared/Shared.csproj", "src/Shared/"]
+COPY ["src/Order.API/Order.API.csproj", "src/Order.API/"]
+
+# Restore dependencies
+RUN dotnet restore "src/Order.API/Order.API.csproj"
+
+# Copy source code
+COPY ["src/Shared/", "src/Shared/"]
+COPY ["src/Order.API/", "src/Order.API/"]
+
+# Build and publish
+WORKDIR "/src/src/Order.API"
+RUN dotnet build "Order.API.csproj" -c Release -o /app/build
+RUN dotnet publish "Order.API.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+# Runtime stage
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "Order.API.dll"]
