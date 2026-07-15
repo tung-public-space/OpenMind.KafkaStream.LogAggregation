@@ -43,7 +43,7 @@ Real-world Kafka Streams use cases for **real-time log aggregation and SLO metri
 +------------------------------------------+
 ```
 
-## 🔍 Log Event Format
+## Log Event Format
 
 ```json
 {
@@ -60,7 +60,7 @@ Real-world Kafka Streams use cases for **real-time log aggregation and SLO metri
 }
 ```
 
-## 📈 Aggregated Metrics Output
+## Aggregated Metrics Output
 
 ```json
 {
@@ -79,14 +79,14 @@ Real-world Kafka Streams use cases for **real-time log aggregation and SLO metri
 }
 ```
 
-## ⚠️ SLO Monitoring
+## SLO Monitoring
 
 The Stream Processor monitors for SLO violations:
 - **Error Rate**: Alert if > 5%
 - **P99 Latency**: Alert if > 1000ms
 - **Error Spike**: Alert if > 10 errors in 1 minute
 
-## 🧪 Testing the Flow
+## Testing the Flow
 
 ### 1. Create an Order
 ```bash
@@ -116,14 +116,14 @@ curl -X POST http://localhost:5001/api/orders \
 ### 3. View Aggregated Metrics
 Check the Stream Processor logs to see real-time aggregated metrics.
 
-## 💡 Why Kafka Streams?
+## Why Kafka Streams?
 - **Stateful processing**: Remember events within the window
 - **Windowing**: Time-based metrics are first-class
 - **Auto-scaling**: More partitions → more parallel tasks
 - **Fault tolerance**: Automatic recovery with changelog topics
 - **Exactly-once**: Prevents double-counting on restarts
 
-## 🛠️ Technologies
+## Technologies
 - **.NET 9.0** - Microservices
 - **Confluent.Kafka** - Kafka client for .NET
 - **Streamiz.Kafka.Net** - Kafka Streams for .NET
